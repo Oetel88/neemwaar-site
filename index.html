@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neemwaar · de app voor waarnemend (huis)artsen</title>
   <meta name="description" content="Neemwaar: diensten, contracten, agenda en facturen voor waarnemend (huis)artsen. Alle gegevens versleuteld op je eigen telefoon.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header>
@@ -23,9 +23,9 @@
         <p class="lead">Neemwaar is een app voor waarnemend (huis)artsen. Hij kent je contracten en tarieven, zet diensten
           in je agenda en maakt aan het eind van de maand de factuur per opdrachtgever.</p>
       </div>
-      <div class="pair" aria-hidden="true">
-        <span class="phone"><img src="img/diensten.webp" width="720" height="1600" alt=""></span>
-        <span class="phone"><img src="img/factuur.webp" width="720" height="1600" alt=""></span>
+      <div class="pair">
+        <a class="phone zoom" href="img/diensten.webp"><img src="img/diensten.webp" width="720" height="1600" alt="Lijst met diensten van februari, met bedrag en status"></a>
+        <a class="phone zoom" href="img/factuur.webp"><img src="img/factuur.webp" width="720" height="1600" alt="Conceptfactuur met uren per tarief"></a>
       </div>
     </section>
 
@@ -39,29 +39,29 @@
         <li>
           <h3>Contract invullen</h3>
           <p>Eenmalig per opdrachtgever: uurtarief, avond, nacht, weekend en feestdag, dagdelen of reiskosten.</p>
-          <span class="phone"><img src="img/contract.webp" width="720" height="1600" loading="lazy"
-            alt="Contractscherm met een uurtarief en aparte tarieven voor avond, nacht, weekend en feestdag"></span>
+          <a class="phone zoom" href="img/contract.webp"><img src="img/contract.webp" width="720" height="1600" loading="lazy"
+            alt="Contractscherm met een uurtarief en aparte tarieven voor avond, nacht, weekend en feestdag"></a>
         </li>
         <li>
           <h3>Dienst vastleggen</h3>
           <p>Datum en tijden. Het bedrag rekent hij zelf uit en de dienst staat meteen in je agenda.</p>
-          <span class="phone"><img src="img/dienst.webp" width="720" height="1600" loading="lazy"
-            alt="Een dienst van 17:00 tot 08:00, verdeeld over avond- en nachttarief"></span>
+          <a class="phone zoom" href="img/dienst.webp"><img src="img/dienst.webp" width="720" height="1600" loading="lazy"
+            alt="Een dienst van 17:00 tot 08:00, verdeeld over avond- en nachttarief"></a>
         </li>
         <li>
           <h3>Aanvinken</h3>
           <p>Na de maand vink je per opdrachtgever de gewerkte diensten aan en maak je de factuur.</p>
-          <span class="phone"><img src="img/facturen.webp" width="720" height="1600" loading="lazy"
-            alt="Tabblad Facturen met aangevinkte diensten per opdrachtgever"></span>
+          <a class="phone zoom" href="img/facturen.webp"><img src="img/facturen.webp" width="720" height="1600" loading="lazy"
+            alt="Tabblad Facturen met aangevinkte diensten per opdrachtgever"></a>
         </li>
         <li>
           <h3>Overzicht houden</h3>
           <p>Omzet per maand en jaar, openstaande facturen en de verdeling over opdrachtgevers.</p>
-          <span class="phone"><img src="img/overzicht.webp" width="720" height="1600" loading="lazy"
-            alt="Overzicht met omzet per opdrachtgever, openstaande facturen en verdeling voor de DBA"></span>
+          <a class="phone zoom" href="img/overzicht.webp"><img src="img/overzicht.webp" width="720" height="1600" loading="lazy"
+            alt="Overzicht met omzet per opdrachtgever, openstaande facturen en verdeling voor de DBA"></a>
         </li>
       </ol>
-      <p class="note">Schermafbeeldingen met verzonnen voorbeeldgegevens.</p>
+      <p class="note">Schermafbeeldingen met verzonnen voorbeeldgegevens. Klik erop om te vergroten.</p>
     </section>
 
     <section class="invoice">
@@ -75,8 +75,8 @@
           <li>Het tarief van de dienstdatum, ook na een tariefwijziging</li>
         </ul>
       </div>
-      <img class="paper" src="img/factuur-pdf.webp" width="910" height="740" loading="lazy"
-        alt="Voorbeeld van een factuur-PDF van Neemwaar met weekend-, avond- en nachturen">
+      <a class="zoom" href="img/factuur-pdf.webp"><img class="paper" src="img/factuur-pdf.webp" width="910" height="740" loading="lazy"
+        alt="Voorbeeld van een factuur-PDF van Neemwaar met weekend-, avond- en nachturen"></a>
     </section>
 
     <section class="features">
@@ -116,5 +116,26 @@
       <a href="mailto:info@neemwaar.app">info@neemwaar.app</a>
     </div>
   </footer>
+
+  <dialog id="zoom" aria-label="Vergrote afbeelding">
+    <img alt="">
+    <button type="button" aria-label="Sluiten">×</button>
+  </dialog>
+  <script>
+    // Click a screenshot to see it larger; click anywhere or press Esc to close.
+    const dialog = document.getElementById('zoom');
+    const big = dialog.querySelector('img');
+    document.querySelectorAll('a.zoom').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const img = link.querySelector('img');
+        big.src = link.getAttribute('href');
+        big.alt = img.alt;
+        dialog.classList.toggle('wide', img.classList.contains('paper'));
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', () => dialog.close());
+  </script>
 </body>
 </html>
