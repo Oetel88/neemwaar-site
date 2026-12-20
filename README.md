@@ -3,6 +3,9 @@
 Statische website voor de app Neemwaar: homepage en privacyverklaring. Gehost via GitHub Pages
 (branch `main`, map `/`), domein in `CNAME`. Geen build-stap, geen cookies, geen statistieken.
 
+Na een wijziging in `style.css` het `?v=`-nummer in beide HTML-bestanden ophogen, anders tonen browsers
+nog tot 10 minuten de oude opmaak bij de nieuwe pagina.
+
 Houd de privacyverklaring (`privacy.html`) gelijk met wat de app doet; Google controleert hem voor de
 Drive-koppeling.
 

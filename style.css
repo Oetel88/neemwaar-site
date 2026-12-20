@@ -67,6 +67,8 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -0
 .steps p { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; flex: 1; }
 .note { color: var(--muted); font-size: 0.85rem; margin: 1rem 0 0; }
 
+.agenda { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; margin: 4.5rem 0; }
+.agenda p { color: var(--muted); }
 .invoice { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; margin: 4.5rem 0; }
 .invoice p { color: var(--muted); }
 .ticks { list-style: none; padding: 0; margin: 1rem 0 0; }
@@ -84,8 +86,28 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -0
 .privacy-band a { color: #bfe0d7; }
 .privacy-band .ticks li::before { color: #9fd3c4; }
 
+a.zoom { cursor: zoom-in; }
+a.phone.zoom:hover, a.zoom:hover .paper { transform: translateY(-3px); }
+a.phone.zoom, .paper { transition: transform 0.15s ease; }
+dialog#zoom {
+  border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; cursor: zoom-out;
+}
+dialog#zoom::backdrop { background: rgba(28, 36, 34, 0.85); }
+dialog#zoom img {
+  display: block; height: 92vh; width: auto; max-width: 92vw; object-fit: contain; border-radius: 24px;
+  border: 8px solid var(--ink); background: var(--ink);
+}
+dialog#zoom.wide img { height: auto; width: min(92vw, 1000px); border: 0; border-radius: 6px; background: #fff; }
+dialog#zoom button {
+  position: absolute; top: -0.5rem; right: -2.75rem; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%;
+  background: #fff; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+@media (max-width: 600px) { dialog#zoom button { right: 0.25rem; top: 0.25rem; } }
+
+article { max-width: 44rem; }
+
 @media (max-width: 860px) {
-  .hero, .invoice { grid-template-columns: 1fr; gap: 2rem; }
+  .hero, .invoice, .agenda { grid-template-columns: 1fr; gap: 2rem; }
   .pair { justify-content: center; }
   .pair .phone { width: 42%; max-width: 200px; }
   .steps { grid-template-columns: 1fr 1fr; }
