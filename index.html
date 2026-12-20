@@ -9,49 +9,108 @@
 </head>
 <body>
   <header>
-    <div class="wrap">
+    <div class="wrap wide">
       <a class="logo" href="./">Neem<span>waar</span></a>
       <nav><a href="privacy.html">Privacy</a><a href="mailto:info@neemwaar.app">Contact</a></nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap wide">
     <section class="hero">
-      <div class="badge">In ontwikkeling · binnenkort voor Android</div>
-      <h1>Je diensten en facturen als waarnemer, zonder gedoe.</h1>
-      <p>Neemwaar is een app voor waarnemend (huis)artsen. Je legt diensten vast, ze staan meteen in je agenda,
-        en aan het eind van de maand maak je met een paar tikken de factuur per opdrachtgever.</p>
+      <div>
+        <div class="badge">In ontwikkeling · binnenkort voor Android</div>
+        <h1>Van WhatsApp-afspraak tot betaalde factuur.</h1>
+        <p class="lead">Neemwaar is een app voor waarnemend (huis)artsen. Hij kent je contracten en tarieven, zet diensten
+          in je agenda en maakt aan het eind van de maand de factuur per opdrachtgever.</p>
+        <p><a class="btn" href="mailto:info@neemwaar.app?subject=Neemwaar%20uitproberen">Mail om mee te testen</a></p>
+      </div>
+      <div class="pair" aria-hidden="true">
+        <span class="phone"><img src="img/diensten.webp" width="720" height="1600" alt=""></span>
+        <span class="phone"><img src="img/factuur.webp" width="720" height="1600" alt=""></span>
+      </div>
+    </section>
+
+    <p class="problem"><strong>Herkenbaar?</strong> Diensten afgesproken via WhatsApp en mail, losjes in je agenda, een tarief
+      dat per 1 januari veranderde, en aan het eind van de maand alles bij elkaar zoeken in Excel.
+      Neemwaar houdt het op één plek bij.</p>
+
+    <section>
+      <h2>Zo werkt het</h2>
+      <ol class="steps">
+        <li>
+          <h3>Contract invullen</h3>
+          <p>Eenmalig per opdrachtgever: uurtarief, avond, nacht, weekend en feestdag, dagdelen of reiskosten.</p>
+          <span class="phone"><img src="img/contract.webp" width="720" height="1600" loading="lazy"
+            alt="Contractscherm met een uurtarief en aparte tarieven voor avond, nacht, weekend en feestdag"></span>
+        </li>
+        <li>
+          <h3>Dienst vastleggen</h3>
+          <p>Datum en tijden. Het bedrag rekent hij zelf uit en de dienst staat meteen in je agenda.</p>
+          <span class="phone"><img src="img/dienst.webp" width="720" height="1600" loading="lazy"
+            alt="Een dienst van 17:00 tot 08:00, verdeeld over avond- en nachttarief"></span>
+        </li>
+        <li>
+          <h3>Aanvinken</h3>
+          <p>Na de maand vink je per opdrachtgever de gewerkte diensten aan en maak je de factuur.</p>
+          <span class="phone"><img src="img/facturen.webp" width="720" height="1600" loading="lazy"
+            alt="Tabblad Facturen met aangevinkte diensten per opdrachtgever"></span>
+        </li>
+        <li>
+          <h3>Overzicht houden</h3>
+          <p>Omzet per maand en jaar, openstaande facturen en de verdeling over opdrachtgevers.</p>
+          <span class="phone"><img src="img/overzicht.webp" width="720" height="1600" loading="lazy"
+            alt="Overzicht met omzet per opdrachtgever, openstaande facturen en verdeling voor de DBA"></span>
+        </li>
+      </ol>
+      <p class="note">Schermafbeeldingen met verzonnen voorbeeldgegevens.</p>
+    </section>
+
+    <section class="invoice">
+      <div>
+        <h2>Een nette factuur, direct te versturen</h2>
+        <p>Met je bedrijfsgegevens, doorlopende factuurnummers, de uren per tarief en de btw-vrijstelling voor zorg.
+          Delen als PDF via mail of WhatsApp. Een fout gemaakt? Met een creditfactuur komen de diensten weer vrij.</p>
+        <ul class="ticks">
+          <li>Factuurnummers zonder gaten</li>
+          <li>Betaald afvinken, en zien wat te laat is</li>
+          <li>Het tarief van de dienstdatum, ook na een tariefwijziging</li>
+        </ul>
+      </div>
+      <img class="paper" src="img/factuur-pdf.webp" width="910" height="740" loading="lazy"
+        alt="Voorbeeld van een factuur-PDF van Neemwaar met weekend-, avond- en nachturen">
     </section>
 
     <section class="features">
       <div class="feature">
-        <h2>Diensten en contracten</h2>
-        <p>Per opdrachtgever je tarieven, ook avond, nacht en weekend. Herhalende diensten plan je in één keer.</p>
+        <h3>In je eigen agenda</h3>
+        <p>In de agenda van je telefoon of op je eigen CalDAV-server, zoals Nextcloud of iCloud. Verdwijnt of verschuift een
+          afspraak daar, dan vraagt Neemwaar of de dienst geannuleerd is.</p>
       </div>
       <div class="feature">
-        <h2>In je eigen agenda</h2>
-        <p>Diensten komen in de agenda van je telefoon of op je eigen CalDAV-server, zoals Nextcloud of iCloud.</p>
+        <h3>Herhalen en kopiëren</h3>
+        <p>Een vaste dag per week of een hele week kopiëren. Dubbele diensten worden overgeslagen en gemeld.</p>
       </div>
       <div class="feature">
-        <h2>Factureren</h2>
-        <p>Vink gewerkte diensten af en maak een factuur als PDF, met doorlopende nummering en creditfacturen.</p>
-      </div>
-      <div class="feature">
-        <h2>Overzicht</h2>
-        <p>Zie per maand en per jaar wat je gewerkt en verdiend hebt, en welke facturen nog openstaan.</p>
+        <h3>Tarief per periode</h3>
+        <p>Nieuw tarief per 1 januari? Nieuw contract. Oude diensten houden hun oude tarief.</p>
       </div>
     </section>
 
-    <section class="privacy-note">
-      <p><strong>Je gegevens blijven van jou.</strong></p>
+    <section class="privacy-band">
+      <h2>Je gegevens blijven van jou</h2>
       <p>Neemwaar heeft geen eigen server, geen account en geen tracking. Alles staat versleuteld op je telefoon.
-        Backups gaan, versleuteld met een herstelcode die alleen jij hebt, naar de plek die je zelf kiest.
-        Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+        Backups gaan, versleuteld met een herstelcode die alleen jij hebt, naar de plek die je zelf kiest:
+        Google Drive, Nextcloud of een map op je telefoon.</p>
+      <ul class="ticks">
+        <li>Geen patiëntgegevens: alleen diensten, tarieven en facturen</li>
+        <li>Werkt zonder internet</li>
+        <li>Lees de <a href="privacy.html">privacyverklaring</a></li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
+    <div class="wrap wide">
       <span>© 2026 Neemwaar</span>
       <a href="privacy.html">Privacyverklaring</a>
       <a href="mailto:info@neemwaar.app">info@neemwaar.app</a>

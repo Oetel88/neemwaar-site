@@ -6,6 +6,17 @@ Statische website voor de app Neemwaar: homepage en privacyverklaring. Gehost vi
 Houd de privacyverklaring (`privacy.html`) gelijk met wat de app doet; Google controleert hem voor de
 Drive-koppeling.
 
+## Schermafbeeldingen
+
+`img/` bevat schermen uit de app met verzonnen voorbeeldgegevens (geen echte opdrachtgevers of patiënten).
+Ze komen uit `test/site_screenshots/` in de app-repo:
+
+```sh
+SITE_SHOTS=/tmp/shots flutter test test/site_screenshots/site_screenshots_test.dart
+```
+
+Daarna verkleinen naar 720 px breed als WebP; de factuur-PDF (`factuur.pdf`) als afbeelding via `pdftoppm`.
+
 ## app-config.json
 
 Regels die de app ophaalt (hoogstens elke 6 uur, zonder gebruikersdata). Zonder dit bestand of bij een fout is
