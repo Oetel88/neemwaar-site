@@ -25,21 +25,75 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 nav a { margin-left: 1.25rem; text-decoration: none; color: var(--muted); }
 nav a:hover { color: var(--green); }
 
-.hero { padding: 4rem 0 2.5rem; }
-.hero h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; }
-.hero p { font-size: 1.15rem; color: var(--muted); margin: 0; }
+.wrap.wide { max-width: 68rem; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+.lead { font-size: 1.15rem; color: var(--muted); }
 .badge {
   display: inline-block; margin-bottom: 1.25rem; padding: 0.2rem 0.7rem; border-radius: 999px;
   background: #e4efec; color: var(--green-dark); font-size: 0.85rem; font-weight: 600;
 }
+.btn {
+  display: inline-block; padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--green); color: #fff;
+  text-decoration: none; font-weight: 600;
+}
+.btn:hover { background: var(--green-dark); color: #fff; }
 
-.features { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); padding: 1rem 0 3rem; }
+.phone {
+  display: block; width: 100%; border: 7px solid var(--ink); border-radius: 24px; background: var(--ink);
+  box-shadow: 0 24px 50px -24px rgba(28, 36, 34, 0.5);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 17px; }
+.paper {
+  display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 18px 40px -18px rgba(28, 36, 34, 0.4);
+}
+
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; padding: 4rem 0 2rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.02em; }
+.pair { display: flex; gap: 1rem; align-items: flex-start; }
+.pair .phone { width: 220px; border-width: 9px; border-radius: 30px; }
+.pair .phone img { border-radius: 21px; }
+.pair .phone:last-child { margin-top: 3rem; }
+
+.problem { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.6rem; margin: 2rem 0 3.5rem; }
+
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; }
+.steps li::before {
+  content: counter(step); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--green); color: #fff; font-weight: 700; margin-bottom: 0.6rem;
+}
+.steps h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.steps p { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; flex: 1; }
+.note { color: var(--muted); font-size: 0.85rem; margin: 1rem 0 0; }
+
+.invoice { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; margin: 4.5rem 0; }
+.invoice p { color: var(--muted); }
+.ticks { list-style: none; padding: 0; margin: 1rem 0 0; }
+.ticks li { position: relative; padding-left: 1.6rem; margin: 0.35rem 0; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+.features { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin: 0 0 3.5rem; }
 .feature { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; }
-.feature h2 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+.feature h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .feature p { margin: 0; color: var(--muted); font-size: 0.97rem; }
 
-.privacy-note { border-left: 4px solid var(--green); background: #fff; padding: 1rem 1.25rem; border-radius: 0 12px 12px 0; margin-bottom: 3rem; }
-.privacy-note p { margin: 0.25rem 0; }
+.privacy-band { background: var(--green-dark); color: #e8f0ee; border-radius: 20px; padding: 2rem; margin-bottom: 3rem; }
+.privacy-band h2 { color: #fff; }
+.privacy-band p { margin: 0; }
+.privacy-band a { color: #bfe0d7; }
+.privacy-band .ticks li::before { color: #9fd3c4; }
+
+@media (max-width: 860px) {
+  .hero, .invoice { grid-template-columns: 1fr; gap: 2rem; }
+  .pair { justify-content: center; }
+  .pair .phone { width: 42%; max-width: 200px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .steps { gap: 1rem; }
+  .steps p { font-size: 0.9rem; }
+}
 
 article { padding: 3rem 0; }
 article h1 { font-size: 2rem; margin: 0 0 0.25rem; letter-spacing: -0.02em; }
