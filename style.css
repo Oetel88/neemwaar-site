@@ -67,6 +67,8 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -0
 .steps p { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; flex: 1; }
 .note { color: var(--muted); font-size: 0.85rem; margin: 1rem 0 0; }
 
+.agenda { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; margin: 4.5rem 0; }
+.agenda p { color: var(--muted); }
 .invoice { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; margin: 4.5rem 0; }
 .invoice p { color: var(--muted); }
 .ticks { list-style: none; padding: 0; margin: 1rem 0 0; }
@@ -105,7 +107,7 @@ dialog#zoom button {
 article { max-width: 44rem; }
 
 @media (max-width: 860px) {
-  .hero, .invoice { grid-template-columns: 1fr; gap: 2rem; }
+  .hero, .invoice, .agenda { grid-template-columns: 1fr; gap: 2rem; }
   .pair { justify-content: center; }
   .pair .phone { width: 42%; max-width: 200px; }
   .steps { grid-template-columns: 1fr 1fr; }
