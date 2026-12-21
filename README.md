@@ -11,7 +11,7 @@ Drive-koppeling.
 
 ## Schermafbeeldingen
 
-`img/` bevat schermen uit de app met verzonnen voorbeeldgegevens (geen echte opdrachtgevers of patiënten).
+`img/` bevat schermen uit de app met verzonnen voorbeeldgegevens (geen echte opdrachtgevers).
 Ze komen uit `test/site_screenshots/` in de app-repo:
 
 ```sh
