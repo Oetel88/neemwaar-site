@@ -57,6 +57,20 @@ h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; letter-spacing: -0
 
 .problem { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.6rem; margin: 2rem 0 3.5rem; }
 
+.test-bar {
+  display: block; padding: 0.6rem 1.25rem; background: var(--green-dark); color: #e8f0ee; text-align: center;
+  text-decoration: none; font-size: 0.95rem; line-height: 1.4;
+}
+.test-bar:hover { background: var(--green); color: #fff; }
+.test-bar strong { color: #fff; margin-right: 0.35rem; }
+.test-bar u { margin-left: 0.35rem; font-weight: 600; white-space: nowrap; text-underline-offset: 0.2em; }
+.testers {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; margin: 0 0 4rem; padding: 2rem;
+  background: #e4efec; border-radius: 20px; scroll-margin-top: 1rem;
+}
+.testers p { margin: 0; }
+.join p { margin-top: 0.9rem; font-size: 0.92rem; }
+
 .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .steps li { counter-increment: step; display: flex; flex-direction: column; }
 .steps li::before {
@@ -107,7 +121,8 @@ dialog#zoom button {
 article { max-width: 44rem; }
 
 @media (max-width: 860px) {
-  .hero, .invoice, .agenda { grid-template-columns: 1fr; gap: 2rem; }
+  .hero, .invoice, .agenda, .testers { grid-template-columns: 1fr; gap: 2rem; }
+  .testers { gap: 1.5rem; padding: 1.5rem; }
   .pair { justify-content: center; }
   .pair .phone { width: 42%; max-width: 200px; }
   .steps { grid-template-columns: 1fr 1fr; }
